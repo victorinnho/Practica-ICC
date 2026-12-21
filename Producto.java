@@ -3,14 +3,14 @@ public class Producto {
     private String departamento;
     private double precio;
 
-    public Producto(String nombre, int departamento, double precio) {
+    public Producto(String nombre, Departamento departamento, int indiceDepartamento, double precio) {
         setNombre(nombre);
-        this.departamento = determinarDepartamento(departamento);
+        setDepartamento(departamento, indiceDepartamento);
         setPrecio(precio);
     }     
     
     public String validarNombre(String nombre) {
-        if (nombre.equals("") || nombre == (" ")) {
+        if (nombre == null || nombre.equals("") || nombre == (" ")) {
             return "Producto desconocido";
         }
         return nombre;
@@ -21,23 +21,6 @@ public class Producto {
             return 100;
         }
         return precio;
-    }
-
-    public String determinarDepartamento(int departamento) {
-        switch (departamento) {
-            case 1:
-                return "Ropa";
-            case 2:
-                return "Electronica y tecnologia";
-            case 3:
-                return "Higiene y cuidado personal";
-            case 4:
-                return "Alimentos";
-            case 5:
-                return "Departamento desconocido";
-            default:
-                return "Departamento desconocido";
-        }
     }
 
     public String getNombre() {
@@ -52,8 +35,12 @@ public class Producto {
         return departamento;
     }
 
-    public void setDepartamento(int departamento) {
-        this.departamento = determinarDepartamento(departamento);
+    public void setDepartamento(Departamento departamento, int indiceDepartamento) {
+        if (departamento == null) {
+            this.departamento = "Departamento desconocido";
+        } else {
+            this.departamento = departamento.obtenerDepartamento(indiceDepartamento);
+        }
     }
 
     public double getPrecio() {

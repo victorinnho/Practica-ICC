@@ -1,43 +1,71 @@
+import java.util.Scanner;
+
 public class Cajero {
     public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
 
-        System.out.println("Prueba Nombre Valido");
-        Producto pNombre1 = new Producto("", 4, 50);
-        System.out.println("Nombre vacio: " + pNombre1.getNombre());
+        Departamento departamento = new Departamento();
 
-        Producto pNombre2 = new Producto(" ", 4, 50);
-        System.out.println("Nombre con espacio: " + pNombre2.getNombre());
+        System.out.println("==CAJERO==");
+        int cantidadProductos;
 
-        Producto pNombre3 = new Producto("Leche", 4, 50);
-        System.out.println("Nombre normal: " + pNombre3.getNombre());
-  
+        do {
+            System.out.print("Ingrese la cantidad de productos: ");
+            cantidadProductos = scanner.nextInt();
 
-        System.out.println("Prueba Precio Valido");
-        Producto pPrecio1 = new Producto("Pan", 4, 0);
-        System.out.println("Precio con 0: " + pPrecio1.getPrecio());
+            if (cantidadProductos < 2) {
+                System.out.println("Debe comprar al menos 2 productos");
+            }
+        } while (cantidadProductos < 2);
 
-        Producto pPrecio2 = new Producto("Pan", 4, -10);
-        System.out.println("Precio negativo: " + pPrecio2.getPrecio());
+        Producto[] productos = new Producto[cantidadProductos];
 
-        Producto pPrecio3 = new Producto("Pan", 4, 35);
-        System.out.println("Precio normal: " + pPrecio3.getPrecio());
+        for (int i = 0; i < cantidadProductos; i++) {
 
+            System.out.println("Producto " + (i + 1) + ":");
+            scanner.nextLine();
 
-        System.out.println("Prueba Departamento");
-        Producto p1 = new Producto("Playera", 1, 200);
-        System.out.println(p1.toString());
+            System.out.print("Ingrese el nombre del producto: ");
+            String nombre = scanner.nextLine();
 
-        Producto p2 = new Producto("Laptop", 2, 5000);
-        System.out.println(p2.toString());
+            System.out.println ("Seleccione el departamento del producto:");
+            System.out.println("0. Ropa");
+            System.out.println("1. Electrónica y tecnología");
+            System.out.println("2. Higiene y cuidado personal");
+            System.out.println("3. Alimentos");
 
-        Producto p3 = new Producto("Pasta de dientes", 3, 120);
-        System.out.println(p3.toString());
+            System.out.print("Ingrese el número del departamento: ");
+            int indiceDepartamento = scanner.nextInt();
 
-        Producto p4 = new Producto("Galletas", 4, 25);
-        System.out.println(p4.toString());
+            System.out.print("Precio del producto: ");
+            double precio = scanner.nextDouble();
 
-        Producto p5 = new Producto("Producto raro", 5, 99);
-        System.out.println(p5.toString());
+            productos[i] = new Producto(nombre, departamento, indiceDepartamento, precio);
+        }
+
+double total = 0;
+
+for (int i = 0; i < productos.length; i++) {
+    total += productos[i].getPrecio();
     }
-}
+
+System.out.println("Total a pagar: " + total);
+
+double pago;
+do {
+    System.out.print("Ingrese el pago: ");
+    pago = scanner.nextDouble();
+
+    if (pago < total) {
+        System.out.println("Dinero insuficiente. Intente nuevamente.");
+    }     
+} while (pago < total);
+
+Ticket ticket = new Ticket(productos, pago);
+
+System.out.println("\n" + ticket);
+
+scanner.close();
+    }
+}   
 
