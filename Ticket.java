@@ -1,24 +1,25 @@
 public class Ticket {
-    private Producto producto1;
-    private Producto producto2;
+    private Producto [] productos;
     private double total;
     private double pago;
     private double cambio;
 
-    public Ticket(Producto producto1, Producto producto2, double pago) {
-        this.producto1 = producto1;
-        this.producto2 = producto2;
+    public Ticket(Producto [] productos,double pago) {
+        this.productos = productos;
         this.pago = pago;
-        this.total = producto1.getPrecio() + producto2.getPrecio();
-        this.cambio = pago - total;
+        calcularTotal();
     }
 
-    public Producto getProducto1() {
-        return producto1;
+    private void calcularTotal(){
+        total = 0;
+        for (int i = 0; i < productos.length; i++){
+            total += productos[i].getPrecio();
+        }
+        cambio = pago - total;
     }
 
-    public Producto getProducto2() {
-        return producto2;
+    public Producto[] getProductos() {
+        return productos;
     }
 
     public double getTotal() {
@@ -33,30 +34,31 @@ public class Ticket {
         return cambio;
     }
 
-    public void setProducto1(Producto producto1) {
-        this.producto1 = producto1;
-        this.total = this.producto1.getPrecio() + this.producto2.getPrecio();
-        this.cambio = this.pago - this.total;
-    }
-
-    public void setProducto2(Producto producto2) {
-        this.producto2 = producto2;
-        this.total = this.producto1.getPrecio() + this.producto2.getPrecio();
-        this.cambio = this.pago - this.total;
+    public void setProductos(Producto [] productos) {
+        this.productos = productos;
+        calcularTotal();
     }
 
     public void setDineroRecibido(double pago) {
         this.pago = pago;
-        this.cambio = pago - total;
+        calcularTotal();
     }
 
+
+    @Override 
     public String toString() {
-        return "Datos del ticket: " + "\n"
-                        + this.producto1.toString() + "\n"
-                        + this.producto2.toString() + "\n"
-                        + "Total: " + this.total + "\n"
-                        + "Pago: " + this.pago + "\n"
-                        + "Cambio: " + this.cambio;
+        String detalleProductos = "";
+        if (productos != null) {
+            for (int i = 0; i < productos.length; i++) {
+                if (productos[i] != null) {
+                    detalleProductos += productos[i].toString() + "\n";
+                }
+            }
+        }
+        return "Datos del ticket: " + "\n" + detalleProductos + 
+                "Total: " + total + "\n" +
+                "Pago: " + pago + "\n" +
+                "Cambio: " + cambio;
     }
 }
 
